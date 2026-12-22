@@ -376,7 +376,7 @@ function update_bookmark() // update bookmark list
 	{
 		var fragment = document.createDocumentFragment();
 		list_elements(fragment, bookmarks, bookmark_onclick);
-		add_lazy_to_images(fragment); // set images to lazy loading
+		set_attributes_of_images(fragment); // set images to lazy loading
 
 		fragment.appendChild(document.createElement("br"));
 		
@@ -541,7 +541,7 @@ function update_history(id = null, type = null) // update the history list
 		}
 		var fragment = document.createDocumentFragment();
 		list_elements(fragment, search_history.slice().reverse(), history_onclick);
-		add_lazy_to_images(fragment); // set images to lazy loading
+		set_attributes_of_images(fragment); // set images to lazy loading
 		fragment.appendChild(document.createElement("br"));
 		
 		
@@ -1552,10 +1552,8 @@ function get_background(id, data, key = null, display_all = false)
 		list = [id];
 	}
 	let ret = [];
-	console.log("===", id);
 	for(let i of list)
 	{
-		console.log(i);
 		ret.push({id:i, path:"GBF/assets_en/img_low/" + path[0] + i + path[1], onerr:null, class:"preview", link:true});
 	}
 	return ret;
@@ -1661,7 +1659,8 @@ function add_index_image(node, data, onclick_callback)
 			),
 			title: "Click to open: " + data.id
 		});
-		img.setAttribute('loading', 'lazy');
+		img.referrerPolicy = "no-referrer";
+		img.loading = "lazy";
 		img.src = data.path.replace("GBF/", gbf.endpoint());
 		a.href = img.src.replace("img_low/", "img/");
 		return a;
@@ -1695,7 +1694,8 @@ function add_index_image(node, data, onclick_callback)
 			title: data.id
 		});
 		img.classList.toggle("loading", true);
-		img.setAttribute('loading', 'lazy');
+		img.referrerPolicy = "no-referrer";
+		img.loading = "lazy";
 		img.onclickid = data.id;
 		img.src = data.path.replace("GBF/", gbf.endpoint());
 		return img;

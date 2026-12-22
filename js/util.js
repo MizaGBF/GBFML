@@ -241,13 +241,14 @@ function interrupt_image_downloads(node)
 	}
 }
 
-// add lazy loading to all images found in the element children
-function add_lazy_to_images(node)
+// add lazy loading and referrerPolicy to all images found in the element children
+function set_attributes_of_images(node)
 {
 	// finds all descendant elements
 	const images = node.querySelectorAll('img');
 
 	images.forEach(img => {
-		img.loading = 'lazy';
+		img.loading = "lazy";
+		img.referrerPolicy = "no-referrer";
 	});
 }

@@ -506,6 +506,7 @@ class AudioJukeboxPlayer extends AudioBasePlayer
 			cls: ["audio-jacket"]
 		});
 		this.jacket_image.loading = "lazy";
+		this.jacket_image.referrerPolicy = "no-referrer";
 
 		// mode select
 		extra_container = add_to(null, "div", {
