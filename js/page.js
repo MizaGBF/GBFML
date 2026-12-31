@@ -2137,7 +2137,7 @@ function add_lookup_tag_class(node, text)
 		case "holiday":
 			node.classList.add("tag-series-holiday");
 			break;
-		case "12generals":
+		case "12generals": case "newyear":
 			node.classList.add("tag-series-zodiac");
 			break;
 		case "13buddhas":
